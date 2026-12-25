@@ -2,7 +2,7 @@
 
 Offline Jeopardy! flashcards for Android: the study part of [Jeopardy Clue Study](https://github.com/joevandevusse/JeopardyClueStudy), built to work with no connection. The plan is in [`docs/ANDROID_APP_PLAN.md`](https://github.com/joevandevusse/JeopardyClueStudy/blob/main/docs/ANDROID_APP_PLAN.md) in that repo.
 
-**Status:** phase 2 of 7. The app opens the bundled clue pack and shows the topic picker. Study mode is phase 3.
+**Status:** phase 3 of 7. Study mode works: timed flashcards (15 s, 40 s for Final Jeopardy), reveal, Miss / Got it or swipe, pause and auto-pause, session score. With the temporary clue pack it's practice only. Next is the real clue pack from the desktop.
 
 ## How it works
 
@@ -32,5 +32,6 @@ Or open this folder in Android Studio and press Run. The project uses Android Gr
 |------|--------------|
 | `app/src/main/java/org/cluestudy/data/` | Room entities, DAO and database for the clue pack |
 | `app/src/main/java/org/cluestudy/model/` | Season and topic options, pack info |
-| `app/src/main/java/org/cluestudy/ui/` | Theme and the topic picker screen |
+| `app/src/main/java/org/cluestudy/data/ResultsDatabase.kt` | Results (Tracking mode), in a separate `results.db`; schema exported to `app/schemas/` |
+| `app/src/main/java/org/cluestudy/ui/` | Theme, topic picker, and study mode (`StudyViewModel` holds the timer and grading logic) |
 | `app/build.gradle.kts` | Copies the clue pack into assets and hashes it |

@@ -38,19 +38,25 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.cluestudy.model.PackInfo
 import org.cluestudy.model.SEASON_OPTIONS
+import org.cluestudy.model.SeasonOption
+import org.cluestudy.model.TopicOption
 import org.cluestudy.ui.theme.Gold
 import org.cluestudy.ui.theme.JeopardyBlue
 import org.cluestudy.ui.theme.TextDim
 import java.text.NumberFormat
 
 @Composable
-fun TopicPickerScreen(vm: TopicPickerViewModel) {
+fun TopicPickerScreen(vm: TopicPickerViewModel, onStart: (TopicOption, SeasonOption) -> Unit) {
     val s by vm.state.collectAsStateWithLifecycle()
     val fmt = NumberFormat.getIntegerInstance()
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
-        bottomBar = { if (!s.loading && s.error == null) StartBar(s.matching, fmt) },
+        bottomBar = {
+            if (!s.loading && s.error == null) {
+                StartBar(s.matching, s.pack?.temporary == true, fmt) { onStart(s.topic, s.season) }
+            }
+        },
     ) { padding ->
         when {
             s.loading -> Box(Modifier.fillMaxSize().padding(padding), Alignment.Center) {
@@ -170,7 +176,7 @@ private fun SectionLabel(text: String) {
 }
 
 @Composable
-private fun StartBar(matching: Int?, fmt: NumberFormat) {
+private fun StartBar(matching: Int?, temporary: Boolean, fmt: NumberFormat, onStart: () -> Unit) {
     Surface(color = MaterialTheme.colorScheme.surface) {
         Column(Modifier.navigationBarsPadding()) {
             HorizontalDivider(color = MaterialTheme.colorScheme.outline)
@@ -184,9 +190,13 @@ private fun StartBar(matching: Int?, fmt: NumberFormat) {
                         fontWeight = FontWeight.Bold,
                         fontSize = 17.sp,
                     )
-                    Text("Study mode is next", color = TextDim, fontSize = 13.sp)
+                    Text(
+                        if (temporary) "Practice only" else "Turn on Tracking to save results",
+                        color = TextDim,
+                        fontSize = 13.sp,
+                    )
                 }
-                Button(onClick = {}, enabled = false) { Text("Start studying") }
+                Button(onClick = onStart, enabled = (matching ?: 0) > 0) { Text("Start studying") }
             }
         }
     }
