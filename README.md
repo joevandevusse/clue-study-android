@@ -2,7 +2,7 @@
 
 Offline Jeopardy! flashcards for Android: the study part of [Jeopardy Clue Study](https://github.com/joevandevusse/JeopardyClueStudy), built to work with no connection. The plan is in [`docs/ANDROID_APP_PLAN.md`](https://github.com/joevandevusse/JeopardyClueStudy/blob/main/docs/ANDROID_APP_PLAN.md) in that repo.
 
-**Status:** phase 3 of 7. Study mode works: timed flashcards (15 s, 40 s for Final Jeopardy), reveal, Miss / Got it or swipe, pause and auto-pause, session score. With the temporary clue pack it's practice only. Next is the real clue pack from the desktop.
+**Status:** phase 4 of 7. Study mode works: timed flashcards (15 s, 40 s for Final Jeopardy), reveal, Miss / Got it or swipe, pause and auto-pause, session score. It has the real clue pack (173,496 clues from Season 30 on, in 43 topics), and Tracking saves results on the phone. Next is preparing ClueApi for sync.
 
 ## How it works
 
@@ -16,8 +16,8 @@ Offline Jeopardy! flashcards for Android: the study part of [Jeopardy Clue Study
 Requirements: JDK 17 or newer, and the Android SDK (`ANDROID_HOME`, or `sdk.dir` in `local.properties`).
 
 ```bash
-# 1. Build the clue pack (in ClueStorer); for the temporary pack:
-python pipeline/export_clue_pack.py --no-topics --dsn "dbname=<your db>"
+# 1. Build the clue pack (in ClueStorer, on the Mac with the real database), or copy clues.db from there
+python pipeline/export_clue_pack.py --dsn "dbname=jeopardy"
 
 # 2. Build, test, and install on a phone connected over USB
 ./gradlew testDebugUnitTest
