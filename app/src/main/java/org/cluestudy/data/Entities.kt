@@ -18,7 +18,9 @@ import androidx.room.PrimaryKey
 )
 data class ClueEntity(
     @PrimaryKey val id: String,
+    /** The response, hidden until the reveal ("the Caspian Sea"). */
     val question: String,
+    /** The clue that's read out, shown first. */
     val answer: String,
     val category: String,
     @ColumnInfo(name = "canonical_topic") val canonicalTopic: String,

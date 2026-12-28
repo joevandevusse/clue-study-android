@@ -270,8 +270,10 @@ private fun ClueCard(
                             Modifier.verticalScroll(rememberScrollState()),
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
+                            // As on the show, `answer` is the clue that's read out and
+                            // `question` is the response.
                             Text(
-                                clue.question,
+                                clue.answer,
                                 color = Color.White,
                                 fontSize = 22.sp,
                                 fontWeight = FontWeight.SemiBold,
@@ -285,7 +287,7 @@ private fun ClueCard(
                                         modifier = Modifier.padding(vertical = 16.dp),
                                     )
                                     Text(
-                                        clue.answer,
+                                        clue.question,
                                         color = Gold,
                                         fontSize = 24.sp,
                                         fontWeight = FontWeight.Bold,
