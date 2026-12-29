@@ -27,6 +27,7 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -40,13 +41,20 @@ import org.cluestudy.model.PackInfo
 import org.cluestudy.model.SEASON_OPTIONS
 import org.cluestudy.model.SeasonOption
 import org.cluestudy.model.TopicOption
+import org.cluestudy.ui.sync.SyncBar
+import org.cluestudy.ui.sync.SyncViewModel
 import org.cluestudy.ui.theme.Gold
 import org.cluestudy.ui.theme.JeopardyBlue
 import org.cluestudy.ui.theme.TextDim
 import java.text.NumberFormat
 
 @Composable
-fun TopicPickerScreen(vm: TopicPickerViewModel, onStart: (TopicOption, SeasonOption) -> Unit) {
+fun TopicPickerScreen(
+    vm: TopicPickerViewModel,
+    sync: SyncViewModel,
+    onSettings: () -> Unit,
+    onStart: (TopicOption, SeasonOption) -> Unit,
+) {
     val s by vm.state.collectAsStateWithLifecycle()
     val fmt = NumberFormat.getIntegerInstance()
 
@@ -82,14 +90,21 @@ fun TopicPickerScreen(vm: TopicPickerViewModel, onStart: (TopicOption, SeasonOpt
             ) {
                 item {
                     Column(Modifier.padding(horizontal = 20.dp)) {
-                        Text(
-                            "Clue Study",
-                            color = Gold,
-                            fontSize = 34.sp,
-                            fontWeight = FontWeight.Black,
-                        )
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                "Clue Study",
+                                color = Gold,
+                                fontSize = 34.sp,
+                                fontWeight = FontWeight.Black,
+                                modifier = Modifier.weight(1f),
+                            )
+                            TextButton(onClick = onSettings) { Text("Settings") }
+                        }
                         Text("Pick a topic and how far back to go.", color = TextDim)
                         s.pack?.let { PackBanner(it, fmt) }
+                        if (s.pack?.temporary == false) {
+                            SyncBar(sync, onSettings, Modifier.padding(top = 20.dp))
+                        }
                     }
                 }
 

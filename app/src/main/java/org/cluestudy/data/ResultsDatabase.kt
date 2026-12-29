@@ -11,10 +11,11 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import kotlinx.coroutines.flow.Flow
 
 /**
- * One graded clue, recorded only in Tracking mode. The shape matches what v1
- * will sync to ClueApi (POST /api/stats/batch), so no migration is needed then.
+ * One graded clue, recorded only in Tracking mode. The shape matches what
+ * sync sends to ClueApi (POST /api/stats/batch).
  */
 @Entity(tableName = "results", indices = [Index("synced")])
 data class ResultEntity(
@@ -38,11 +39,21 @@ interface ResultDao {
 
     @Query("SELECT COUNT(*) FROM results WHERE synced = 0")
     suspend fun unsyncedCount(): Int
+
+    @Query("SELECT COUNT(*) FROM results WHERE synced = 0")
+    fun unsyncedCountFlow(): Flow<Int>
+
+    /** Oldest first. */
+    @Query("SELECT * FROM results WHERE synced = 0 ORDER BY recorded_at LIMIT :limit")
+    suspend fun unsynced(limit: Int): List<ResultEntity>
+
+    @Query("UPDATE results SET synced = 1 WHERE client_uuid IN (:clientUuids)")
+    suspend fun markSynced(clientUuids: List<String>)
 }
 
 /**
  * Kept in its own file, apart from the clue pack, so replacing the pack can
- * never touch results. Uninstalling the app does delete it, until v1 syncs.
+ * never touch results. Uninstalling the app does delete it, so sync first.
  */
 @Database(entities = [ResultEntity::class], version = 1, exportSchema = true)
 abstract class ResultsDatabase : RoomDatabase() {
